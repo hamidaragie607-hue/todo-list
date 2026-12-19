@@ -1,32 +1,23 @@
-# To-Do List (Daily Planner)
+# Daily Planner
 
-A Python program that helps you plan a balanced day and review it in the evening.
+A Flask web app to plan your day in the morning and review it in the evening.
 
-## What it does
-- Asks for your name
-- Lets you plan your day across six areas: Faith, Learning, Career, body, Off time, and Sleep
-- Understands durations like `30m` or `1.5 hours`
-- Checks that your day is not more than 24 hours, and warns if you sleep less than 8 hours
-- Asks for a goal for the day, and checks in the evening whether you worked on it
-- Gives an evening review with a score and a message
-- Lists what you forgot today
-- Saves each day to a file, with one entry per day
-- Shows your last 5 days
+## Features
+
+- Plan 6 life categories (Faith, Learning, Career, Body, Off time, Sleep)
+- Evening review with checkboxes and prayer count
+- Daily score and message
+- Days saved in a JSON file
+- Dark animated design
+
 ## How to run
-1. Install Python 3
-2. Run `python todo_list.py`
 
-The app creates a `days.json` file on your computer to remember your days.
+1. `pip install flask`
+2. `python app.py`
+3. Open http://127.0.0.1:5000
 
 ## What I learned
--Lists
--dictionaries
--loops, f-strings
--try/except
--input checking
--add functions
--json files
--slicing 
--git
-## Next
-a web version with Flask, and reminders.
+
+Flask routes, GET and POST, forms, templates, JSON saving, HTML and CSS.
+![Morning page](screenshots/morning.png)
+![Result page](screenshots/result.png)
