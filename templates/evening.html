@@ -1,0 +1,19 @@
+<h1>Evening Review</h1>
+<form method="POST">
+  <input
+    type="number"
+    name="prayers_done"
+    min="0"
+    max="10"
+    placeholder="How many times did you pray?"
+  />
+  {% for item in today.plan %}
+  <p>
+    <label>
+      <input type="checkbox" name="done_{{ loop.index0 }}" />
+      {{ item.category }}: {{ item.activity }}
+    </label>
+  </p>
+  {% endfor %}
+  <button type="submit">Finish my day</button>
+</form>

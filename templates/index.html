@@ -1,0 +1,39 @@
+<h1>Daily Planner</h1>
+<p>{{ message }}</p>
+<form method="POST">
+  <input type="text" name="name" placeholder="Your name" />
+  <input type="number" name="done" placeholder="Tasks done" />
+  <input type="number" name="total" placeholder="Tasks planned" />
+  <input
+    type="number"
+    name="prayers_planned"
+    min="0"
+    max="10"
+    placeholder="How many times do you plan to pray?"
+  />
+  <input
+    type="text"
+    name="improve"
+    placeholder="What do you want to improve today?"
+  />
+  {% for category in categories %} {% if category == "Sleep" %}
+  <input type="hidden" name="activity_Sleep" value="Sleep" />
+  <input
+    type="text"
+    name="time_Sleep"
+    placeholder="How long do you plan to sleep?"
+  />
+  {% else %}
+  <input
+    type="text"
+    name="activity_{{ category }}"
+    placeholder="{{ category }}: what will you do?"
+  />
+  <input
+    type="text"
+    name="time_{{ category }}"
+    placeholder="How long? e.g. 30m"
+  />
+  {% endif %} {% endfor %}
+  <button type="submit">Check my day</button>
+</form>

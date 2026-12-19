@@ -1,0 +1,16 @@
+<h1>Your Day</h1>
+<h2>{{ today.score }}%</h2>
+<p>{{ message }}</p>
+{% if missed > 0 %}
+<p>You missed {{ missed }} prayers today.</p>
+{% else %}
+<p>You prayed all of your prayers.</p>
+{% endif %} {% if today.forgot %}
+<h3>What you forgot today</h3>
+<ul>
+  {% for task in today.forgot %}
+  <li>{{ task }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<a href="/">Back to morning plan</a>
