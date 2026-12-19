@@ -14,8 +14,6 @@ categories = ["Faith", "Learning", "Career", "Body", "Off time", "Sleep"]
 def home():
     if request.method == "POST":
         name = request.form["name"]
-        done = int(request.form["done"])
-        total = int(request.form["total"])
         prayers_planned = int(request.form["prayers_planned"])
         improve = request.form["improve"]
         plan = []
@@ -24,8 +22,8 @@ def home():
             hours = parse_duration(request.form[f"time_{category}"])
             plan.append(
                 {"category": category, "activity": activity, "hours": hours})
-        score = calculate_score(done, total)
-        message = get_message(score, name)
+        score = 0
+        message = "Plan saved! Come back tonight for your evening review."
         today = {
             "date": str(date.today()),
             "name": name,
@@ -72,8 +70,9 @@ def evening():
         today["prayers_done"] = prayers_done
         with open("days.json", "w") as file:
             json.dump(days, file, indent=4)
-            missed = max(0, today["prayers_planned"] - prayers_done)
+        missed = max(0, today["prayers_planned"] - prayers_done)
         return render_template("result.html", today=today, message=message, missed=missed)
+    return render_template("evening.html", today=today)
 
 
 if __name__ == "__main__":
