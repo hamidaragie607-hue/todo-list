@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+<div class="bg"><span></span><span></span><span></span></div>
 <h1>Evening Review</h1>
 <form method="POST">
   <input
@@ -6,12 +8,14 @@
     min="0"
     max="10"
     placeholder="How many times did you pray?"
+    required
   />
   {% for item in today.plan %}
   <p>
     <label>
       <input type="checkbox" name="done_{{ loop.index0 }}" />
-      {{ item.category }}: {{ item.activity }}
+      {% if item.category == "Sleep" %} Sleep: did you sleep 8 hours? {% else %}
+      {{ item.category }}: {{ item.activity }} {% endif %}
     </label>
   </p>
   {% endfor %}

@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+<div class="bg"><span></span><span></span><span></span></div>
 <h1>Daily Planner</h1>
 <p>{{ message }}</p>
 <a href="/evening">Go to evening review</a>
@@ -15,24 +17,25 @@
     name="improve"
     placeholder="What do you want to improve today?"
   />
-  {% for category in categories %} {% if category == "Sleep" %}
-  <input type="hidden" name="activity_Sleep" value="Sleep" />
-  <input
-    type="text"
-    name="time_Sleep"
-    placeholder="How long do you plan to sleep?"
-  />
-  {% else %}
-  <input
-    type="text"
-    name="activity_{{ category }}"
-    placeholder="{{ category }}: what will you do?"
-  />
-  <input
-    type="text"
-    name="time_{{ category }}"
-    placeholder="How long? e.g. 30m"
-  />
-  {% endif %} {% endfor %}
+  {% set icons = {"Faith": "🕌", "Learning": "📚", "Career": "💼", "Body": "🏋️",
+  "Off time": "🎬", "Sleep": "🌙"} %} {% for category in categories %}
+  <div class="card">
+    <h3><span class="icon">{{ icons[category] }}</span>{{ category }}</h3>
+    {% if category == "Sleep" %}
+    <input type="hidden" name="activity_Sleep" value="Sleep" />
+    <input type="text" name="time_Sleep" placeholder="How long? e.g. 8h" />
+    {% else %}
+    <div class="row">
+      <input
+        type="text"
+        name="activity_{{ category }}"
+        placeholder="What will you do?"
+        required
+      />
+      <input type="text" name="time_{{ category }}" placeholder="30m" />
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
   <button type="submit">Check my day</button>
 </form>
