@@ -28,3 +28,5 @@ Lists, dictionaries, loops, functions, JSON files, Git, Flask routes, GET and PO
 ## Next
 
 Deploy it online, then add a database.
+
+Demo app: all visitors share the same data, so please don't enter personal information. A version with login and a database is planned."
